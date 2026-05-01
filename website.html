@@ -1,0 +1,241 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>WordForge Games - Unit 10</title>
+
+<style>
+
+/* =========================
+   THEME VARIABLES
+========================= */
+:root {
+  --bg: #f3f6ff;
+  --card: #ffffff;
+  --text: #1f2430;
+  --header: #0f0f14;
+  --accent: #4a6cf7;
+  --shadow: rgba(0,0,0,0.12);
+}
+
+/* =========================
+   BASE BODY
+========================= */
+body {
+  margin: 0;
+  font-family: Arial, sans-serif;
+  color: var(--text);
+  transition: all 0.3s ease;
+
+  background: var(--bg);
+  overflow-x: hidden;
+  position: relative;
+}
+
+/* =========================
+   NEBULA LAYER (STRONG)
+========================= */
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: -2;
+
+  background:
+    radial-gradient(circle at 15% 20%, rgba(74,108,247,0.45), transparent 45%),
+    radial-gradient(circle at 80% 25%, rgba(160,90,255,0.35), transparent 50%),
+    radial-gradient(circle at 40% 80%, rgba(0,200,255,0.30), transparent 55%),
+    radial-gradient(circle at 70% 70%, rgba(255,80,200,0.20), transparent 60%);
+
+  filter: blur(40px);
+  animation: nebulaMove 14s ease-in-out infinite alternate;
+}
+
+/* =========================
+   MATH GRID (COORDINATE FEEL)
+========================= */
+body::after {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+
+  background-image:
+    repeating-linear-gradient(0deg, rgba(74,108,247,0.06), rgba(74,108,247,0.06) 1px, transparent 1px, transparent 45px),
+    repeating-linear-gradient(90deg, rgba(120,80,255,0.05), rgba(120,80,255,0.05) 1px, transparent 1px, transparent 45px);
+
+  mask-image: radial-gradient(circle at center, black 40%, transparent 75%);
+  opacity: 0.6;
+}
+
+/* =========================
+   DARK MODE (FIXED + NEON)
+========================= */
+body.dark {
+  --bg: #0e1016;
+  --card: #232836;
+  --text: #e8e8e8;
+  --header: #0b0d12;
+  --accent: #6ea8fe;
+  --shadow: rgba(0,0,0,0.4);
+}
+
+body.dark::before {
+  background:
+    radial-gradient(circle at 15% 20%, rgba(110,168,254,0.45), transparent 45%),
+    radial-gradient(circle at 80% 25%, rgba(180,120,255,0.35), transparent 50%),
+    radial-gradient(circle at 40% 80%, rgba(0,255,200,0.25), transparent 55%),
+    radial-gradient(circle at 70% 70%, rgba(255,70,150,0.18), transparent 60%);
+}
+
+/* =========================
+   HEADER
+========================= */
+header {
+  background: var(--header);
+  color: white;
+  padding: 22px;
+  text-align: center;
+  font-size: 26px;
+  font-weight: bold;
+  position: relative;
+  letter-spacing: 1px;
+}
+
+/* Theme toggle */
+.toggle-btn {
+  position: absolute;
+  right: 20px;
+  top: 18px;
+  padding: 8px 12px;
+  border: none;
+  border-radius: 8px;
+  cursor: pointer;
+  background: var(--accent);
+  color: white;
+  font-weight: bold;
+  transition: 0.2s;
+}
+
+.toggle-btn:hover {
+  transform: scale(1.05);
+}
+
+/* =========================
+   LAYOUT
+========================= */
+.container {
+  max-width: 950px;
+  margin: 30px auto;
+  padding: 20px;
+}
+
+/* =========================
+   GAME CARDS
+========================= */
+.card {
+  background: var(--card);
+  padding: 20px;
+  margin-bottom: 25px;
+  border-radius: 14px;
+  box-shadow: 0 6px 18px var(--shadow);
+  text-align: center;
+  transition: 0.25s ease;
+  position: relative;
+}
+
+.card:hover {
+  transform: translateY(-5px);
+}
+
+/* Titles */
+h2 {
+  color: var(--accent);
+  margin-bottom: 15px;
+}
+
+/* Game embeds */
+iframe {
+  width: 100%;
+  max-width: 520px;
+  height: 380px;
+  border: none;
+  border-radius: 12px;
+}
+
+/* =========================
+   FOOTER
+========================= */
+footer {
+  text-align: center;
+  padding: 15px;
+  background: var(--header);
+  color: white;
+  margin-top: 40px;
+  font-size: 14px;
+}
+
+/* =========================
+   ANIMATION (NEBULA DRIFT)
+========================= */
+@keyframes nebulaMove {
+  0% {
+    transform: scale(1) translateY(0px);
+  }
+  100% {
+    transform: scale(1.1) translateY(-25px);
+  }
+}
+
+</style>
+</head>
+
+<body>
+
+<header>
+  WordForge Games - Vocabulary Unit 10
+
+  <button class="toggle-btn" onclick="toggleTheme()">
+    Toggle Theme
+  </button>
+</header>
+
+<div class="container">
+
+  <!-- WORD SCRAMBLE -->
+  <div class="card">
+    <h2>Word Scramble</h2>
+
+    <iframe 
+      src="https://wordwall.net/embed/84b215e20288415a914424e3fa5bdb3a?themeId=65&templateId=38&fontStackId=0"
+      allowfullscreen>
+    </iframe>
+
+  </div>
+
+  <!-- MATCHING GAME -->
+  <div class="card">
+    <h2>Matching Game</h2>
+
+    <iframe 
+      src="https://wordwall.net/embed/65a4a6f121f345dabae92d09fca20e4a?themeId=65&templateId=46&fontStackId=0"
+      allowfullscreen>
+    </iframe>
+
+  </div>
+
+</div>
+
+<footer>
+  © 2026 WordForge Games - Built for Learning
+</footer>
+
+<script>
+function toggleTheme() {
+  document.body.classList.toggle("dark");
+}
+</script>
+
+</body>
+</html>
